@@ -70,7 +70,7 @@ function loadCourse(cid) {
     return out;
   });
   return {
-    id: c.id, badge: c.badge, title: c.title, short: c.short, tag: c.tag, desc: c.description, headline: c.headline,
+    id: c.id, num: c.number, badge: c.badge, title: c.title, short: c.short, tag: c.tag, desc: c.description, headline: c.headline,
     lessons,
     timeline: (c.timeline || []).map(t => ({ d: t.date, t: t.title, topics: t.lessons })),
     assignments: c.assignments || [],

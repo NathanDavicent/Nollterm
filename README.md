@@ -106,7 +106,8 @@ lösningsförslag klarar testerna och att startkoden inte gör det.
 ### En ny kurs
 
 Skapa `content/<id>/course.json` och `content/<id>/lessons/`, kopiera gärna strukturen från `content/oop/`,
-och lägg till id:t i `content/courses.json`. Appen hittar kursen direkt. För webben:
+och lägg till id:t i `content/courses.json`. Appen hittar kursen direkt.
+Sätt `"number"` i `course.json` till numret i kurskoden (IOT25_150-7 ger 7), så visas kursen som Kurs 07. För webben:
 
 ```bash
 npm install

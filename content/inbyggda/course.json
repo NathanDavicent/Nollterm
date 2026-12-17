@@ -1,5 +1,6 @@
 {
   "id": "inbyggda",
+  "number": 6,
   "badge": "AVR",
   "title": "Programmering för inbyggda system",
   "short": "Inbyggda system",

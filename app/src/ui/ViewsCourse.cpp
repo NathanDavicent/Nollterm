@@ -62,7 +62,7 @@ void App::viewHome() {
             const Course& co = courses_[i];
             ImGui::PushFont(fonts().small);
             ImGui::PushStyleColor(ImGuiCol_Text, toVec4(p.copper));
-            ImGui::Text("KURS %s", twoDigits(i + 1).c_str());
+            ImGui::Text("KURS %s", twoDigits(courseNumber(i)).c_str());
             ImGui::PopStyleColor();
             ImGui::PopFont();
             ImGui::PushFont(fonts().h3);
@@ -171,7 +171,7 @@ void App::viewCourse() {
     const Palette& p = pal();
     const Course& c = courses_[route_.course];
     drawCourseTabs(Screen::Course);
-    eyebrow("Kurs " + twoDigits(route_.course + 1) + " · " + c.title + " · " + c.tag);
+    eyebrow("Kurs " + twoDigits(courseNumber(route_.course)) + " · " + c.title + " · " + c.tag);
     heading(c.headline);
     spacing(2);
     mutedText(c.description);

@@ -65,6 +65,7 @@ struct Link {
 
 struct Course {
     std::string id, badge, title, shortName, tag, description, headline;
+    int number = 0;   // kursnumret från kurskoden (IOT25_150-7 ger 7), 0 om det saknas
     std::vector<Lesson> lessons;
     std::vector<TimelineEntry> timeline;
     std::vector<Assignment> assignments;

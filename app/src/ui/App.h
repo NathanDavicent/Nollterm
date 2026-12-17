@@ -46,6 +46,8 @@ public:
     float debugScroll = -1;        // för skärmdumpar: 0–1 = andel av sidan, >1 = pixlar
 
 private:
+    // Kursens nummer från kurskoden, eller platsen i listan om numret saknas.
+    int courseNumber(int i) const { return courses_[i].number > 0 ? courses_[i].number : i + 1; }
     // ---- navigering ----
     void go(Route r);
     void back();

@@ -113,6 +113,7 @@ static Course loadCourse(const fs::path& dir) {
     Course course;
     course.id = c.at("id");
     course.badge = get<std::string>(c, "badge");
+    course.number = get<int>(c, "number", 0);
     course.title = c.at("title");
     course.shortName = get<std::string>(c, "short", course.title);
     course.tag = get<std::string>(c, "tag");

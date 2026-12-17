@@ -93,6 +93,7 @@ const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = s => String(s).replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const nn = i => String(i + 1).padStart(2, "0");
+const cnum = (c, i) => String(c.num || i + 1).padStart(2, "0");   // kursnumret från kurskoden, t.ex. IOT25_150-7
 const addr = (ti, si) => "0x" + ((ti + 1) * 0x100 + si * 0x10).toString(16).toUpperCase().padStart(4, "0");
 const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const fmtDate = ts => { try { return new Date(ts).toLocaleString("sv-SE", { dateStyle: "short", timeStyle: "short" }); } catch (e) { return ""; } };
@@ -112,7 +113,7 @@ function renderChrome(ctx) {
     `<a href="#lab" ${ctx.view === "lab" ? 'aria-current="page"' : ""}>Kodlabb</a><a href="#app" ${ctx.view === "app" ? 'aria-current="page"' : ""}>${NATIVE ? "g++ ✓" : "App"}</a>`;
   const side = $("#side");
   if (!c) {
-    side.innerHTML = `<p class="ctitle">Dina kurser</p><div class="tabs">${COURSES.map((x, i) => `<a href="#${x.id}"><b>${nn(i)} · ${esc(x.title)}</b></a>`).join("")}</div>
+    side.innerHTML = `<p class="ctitle">Dina kurser</p><div class="tabs">${COURSES.map((x, i) => `<a href="#${x.id}"><b>${cnum(x, i)} · ${esc(x.title)}</b></a>`).join("")}</div>
       <div class="tabs"><a href="#lab" ${ctx.view === "lab" ? 'aria-current="page"' : ""}>Kodlabb <span>${NATIVE ? "g++" : "tolk"}</span></a><a href="#app" ${ctx.view === "app" ? 'aria-current="page"' : ""}>Appen <span>ladda ner</span></a></div>
       <div class="journey"><strong>Fler kurser</strong><p style="margin-top:6px">Skicka materialet från nästa kurs så byggs den in här på samma sätt.</p></div>`;
     return;
@@ -151,7 +152,7 @@ function viewHome() {
     const last = (state.exams[c.id] || [])[0];
     return `<a class="ccard" href="#${c.id}">
       <span class="code-badge">${esc(c.badge)}</span>
-      <div><div class="eyebrow">Kurs ${nn(ci)} · ${esc(c.tag)}</div><h3>${esc(c.title)}</h3></div>
+      <div><div class="eyebrow">Kurs ${cnum(c, ci)} · ${esc(c.tag)}</div><h3>${esc(c.title)}</h3></div>
       <p>${esc(c.desc)}</p>
       <div class="bar" style="margin:0"><i style="width:${d / c.lessons.length * 100}%"></i></div>
       <div class="meta"><span>${c.lessons.length} lektioner</span><span>${q} frågor</span><span>${d}/${c.lessons.length} klara</span>${last ? `<span>Senaste prov: ${last.grade} (${last.pct}%)</span>` : ""}</div>
@@ -219,7 +220,7 @@ function viewCourse(c) {
   return `${courseHead(c, "course")}
   <section class="hero" style="padding-top:0">
     <div>
-      <div class="eyebrow">Kurs ${nn(COURSES.indexOf(c))} · ${esc(c.title)} · ${esc(c.tag)}</div>
+      <div class="eyebrow">Kurs ${cnum(c, COURSES.indexOf(c))} · ${esc(c.title)} · ${esc(c.tag)}</div>
       <h1>${c.headline}</h1>
       <p class="lead">${esc(c.desc)}</p>
       <div class="cta">
