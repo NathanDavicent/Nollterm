@@ -221,7 +221,7 @@ void App::drawSidebar() {
         ImGui::PopFont();
         spacing(8);
         for (int i = 0; i < (int)courses_.size(); i++)
-            if (sidebarLink((i < 9 ? "0" : "") + std::to_string(i + 1) + " · " + courses_[i].title, std::to_string(courses_[i].lessons.size()) + " lekt.", false))
+            if (sidebarLink((i < 9 ? "0" : "") + std::to_string(i + 1) + " · " + courses_[i].title, "", false))
                 go({Screen::Course, i});
         spacing(10);
         ImGui::Separator();

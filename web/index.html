@@ -899,7 +899,7 @@ function renderChrome(ctx) {
     `<a href="#lab" ${ctx.view === "lab" ? 'aria-current="page"' : ""}>Kodlabb</a><a href="#app" ${ctx.view === "app" ? 'aria-current="page"' : ""}>${NATIVE ? "g++ ✓" : "App"}</a>`;
   const side = $("#side");
   if (!c) {
-    side.innerHTML = `<p class="ctitle">Dina kurser</p><div class="tabs">${COURSES.map((x, i) => `<a href="#${x.id}"><b>${nn(i)} · ${esc(x.title)}</b><span>${x.lessons.length} lekt.</span></a>`).join("")}</div>
+    side.innerHTML = `<p class="ctitle">Dina kurser</p><div class="tabs">${COURSES.map((x, i) => `<a href="#${x.id}"><b>${nn(i)} · ${esc(x.title)}</b></a>`).join("")}</div>
       <div class="tabs"><a href="#lab" ${ctx.view === "lab" ? 'aria-current="page"' : ""}>Kodlabb <span>${NATIVE ? "g++" : "tolk"}</span></a><a href="#app" ${ctx.view === "app" ? 'aria-current="page"' : ""}>Appen <span>ladda ner</span></a></div>
       <div class="journey"><strong>Fler kurser</strong><p style="margin-top:6px">Skicka materialet från nästa kurs så byggs den in här på samma sätt.</p></div>`;
     return;
