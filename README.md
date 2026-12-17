@@ -107,7 +107,8 @@ lösningsförslag klarar testerna och att startkoden inte gör det.
 
 Skapa `content/<id>/course.json` och `content/<id>/lessons/`, kopiera gärna strukturen från `content/oop/`,
 och lägg till id:t i `content/courses.json`. Appen hittar kursen direkt.
-Sätt `"number"` i `course.json` till numret i kurskoden (IOT25_150-7 ger 7), så visas kursen som Kurs 07. För webben:
+Kurserna numreras 01, 02, 03 … i den ordning de står i `courses.json`. Vill du ge en kurs ett eget
+nummer kan du sätta `"number"` i dess `course.json`. För webben:
 
 ```bash
 npm install
