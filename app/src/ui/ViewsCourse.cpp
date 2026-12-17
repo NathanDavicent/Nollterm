@@ -32,12 +32,19 @@ void App::viewHome() {
 
     const float gap = px(16);
     const float w = (ImGui::GetContentRegionAvail().x - gap) / 2;
-    for (int i = 0; i < (int)courses_.size() + 1; i++) {
+    // Kortens höjd anpassas efter innehållet: varje kort mäter hur högt innehållet blev, och
+    // nästa bildruta får båda korten i raden samma höjd som det högsta. Då hamnar texten alltid inuti.
+    const int cardCount = (int)courses_.size() + 1;
+    static std::vector<float> needed;
+    needed.resize(cardCount, 0.0f);
+    for (int i = 0; i < cardCount; i++) {
         if (i % 2) ImGui::SameLine(0, gap);
         ImGui::BeginGroup();
         ImGui::PushID(i);
         const bool isCourse = i < (int)courses_.size();
-        const float h = px(210);
+        const int partner = (i % 2) ? i - 1 : i + 1;
+        float h = std::max(px(210), needed[i]);
+        if (partner < cardCount) h = std::max(h, needed[partner]);
         Clickable c;
         bool clicked = clickableArea("card", h, c, w);
         ImDrawList* dl = ImGui::GetWindowDrawList();
@@ -92,6 +99,7 @@ void App::viewHome() {
         }
         ImGui::PopTextWrapPos();
         ImGui::EndGroup();
+        needed[i] = ImGui::GetItemRectMax().y - c.min.y + px(18);   // innehållet plus marginalen nertill
         ImGui::SetCursorScreenPos(after);
         ImGui::PopID();
         ImGui::EndGroup();
