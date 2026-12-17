@@ -60,6 +60,11 @@ void App::viewHome() {
         spacing(4);
         if (isCourse) {
             const Course& co = courses_[i];
+            ImGui::PushFont(fonts().small);
+            ImGui::PushStyleColor(ImGuiCol_Text, toVec4(p.copper));
+            ImGui::Text("KURS %s", twoDigits(i + 1).c_str());
+            ImGui::PopStyleColor();
+            ImGui::PopFont();
             ImGui::PushFont(fonts().h3);
             ImGui::TextUnformatted(co.title.c_str());
             ImGui::PopFont();
@@ -166,7 +171,7 @@ void App::viewCourse() {
     const Palette& p = pal();
     const Course& c = courses_[route_.course];
     drawCourseTabs(Screen::Course);
-    eyebrow(c.title + " · " + c.tag);
+    eyebrow("Kurs " + twoDigits(route_.course + 1) + " · " + c.title + " · " + c.tag);
     heading(c.headline);
     spacing(2);
     mutedText(c.description);
@@ -211,12 +216,6 @@ void App::viewCourse() {
             if (li >= 0 && !shown[li]) { ids.push_back(li); shown[li] = true; }
         }
         if (ids.empty()) continue;
-        ImGui::PushFont(fonts().small);
-        ImGui::PushStyleColor(ImGuiCol_Text, toVec4(p.copper));
-        ImGui::TextUnformatted(t.date.c_str());
-        ImGui::PopStyleColor();
-        ImGui::PopFont();
-        ImGui::SameLine();
         ImGui::PushFont(fonts().bold);
         ImGui::TextUnformatted(t.title.c_str());
         ImGui::PopFont();
@@ -402,7 +401,6 @@ void App::viewLesson() {
     spacing(2);
     mutedText(l.lead);
     std::string meta = "≈ " + std::to_string(l.minutes) + " min · " + std::to_string(l.questions.size()) + " frågor";
-    if (!l.date.empty()) meta += " · " + l.date;
     meta += " · Källa: ";
     for (size_t i = 0; i < l.sources.size(); i++) meta += (i ? " · " : "") + l.sources[i];
     ImGui::PushFont(fonts().small);

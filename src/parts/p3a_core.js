@@ -112,7 +112,7 @@ function renderChrome(ctx) {
     `<a href="#lab" ${ctx.view === "lab" ? 'aria-current="page"' : ""}>Kodlabb</a><a href="#app" ${ctx.view === "app" ? 'aria-current="page"' : ""}>${NATIVE ? "g++ ✓" : "App"}</a>`;
   const side = $("#side");
   if (!c) {
-    side.innerHTML = `<p class="ctitle">Dina kurser</p><div class="tabs">${COURSES.map(x => `<a href="#${x.id}"><b>${esc(x.title)}</b><span>${x.lessons.length} lekt.</span></a>`).join("")}</div>
+    side.innerHTML = `<p class="ctitle">Dina kurser</p><div class="tabs">${COURSES.map((x, i) => `<a href="#${x.id}"><b>${nn(i)} · ${esc(x.title)}</b><span>${x.lessons.length} lekt.</span></a>`).join("")}</div>
       <div class="tabs"><a href="#lab" ${ctx.view === "lab" ? 'aria-current="page"' : ""}>Kodlabb <span>${NATIVE ? "g++" : "tolk"}</span></a><a href="#app" ${ctx.view === "app" ? 'aria-current="page"' : ""}>Appen <span>ladda ner</span></a></div>
       <div class="journey"><strong>Fler kurser</strong><p style="margin-top:6px">Skicka materialet från nästa kurs så byggs den in här på samma sätt.</p></div>`;
     return;
@@ -146,12 +146,12 @@ function renderChrome(ctx) {
 
 /* ================================================================ home */
 function viewHome() {
-  const cards = COURSES.map(c => {
+  const cards = COURSES.map((c, ci) => {
     const d = doneList(c.id).length, q = c.lessons.reduce((n, l) => n + l.pool.length, 0);
     const last = (state.exams[c.id] || [])[0];
     return `<a class="ccard" href="#${c.id}">
       <span class="code-badge">${esc(c.badge)}</span>
-      <div><div class="eyebrow">${esc(c.tag)}</div><h3>${esc(c.title)}</h3></div>
+      <div><div class="eyebrow">Kurs ${nn(ci)} · ${esc(c.tag)}</div><h3>${esc(c.title)}</h3></div>
       <p>${esc(c.desc)}</p>
       <div class="bar" style="margin:0"><i style="width:${d / c.lessons.length * 100}%"></i></div>
       <div class="meta"><span>${c.lessons.length} lektioner</span><span>${q} frågor</span><span>${d}/${c.lessons.length} klara</span>${last ? `<span>Senaste prov: ${last.grade} (${last.pct}%)</span>` : ""}</div>
@@ -213,13 +213,13 @@ function viewCourse(c) {
   const groups = c.timeline.map(g => {
     const ls = g.topics.filter(id => !used.has(id) && lessonIdx(c, id) >= 0);
     ls.forEach(id => used.add(id));
-    return ls.length ? `<section class="lgroup"><header><span class="d">${esc(g.d)}</span><h3>${esc(g.t)}</h3></header><div class="lrows">${ls.map(id => lessonRow(c, c.lessons[lessonIdx(c, id)])).join("")}</div></section>` : "";
+    return ls.length ? `<section class="lgroup"><header><h3>${esc(g.t)}</h3></header><div class="lrows">${ls.map(id => lessonRow(c, c.lessons[lessonIdx(c, id)])).join("")}</div></section>` : "";
   }).join("");
   const rest = c.lessons.filter(l => !used.has(l.id));
   return `${courseHead(c, "course")}
   <section class="hero" style="padding-top:0">
     <div>
-      <div class="eyebrow">${esc(c.title)} · ${esc(c.tag)}</div>
+      <div class="eyebrow">Kurs ${nn(COURSES.indexOf(c))} · ${esc(c.title)} · ${esc(c.tag)}</div>
       <h1>${c.headline}</h1>
       <p class="lead">${esc(c.desc)}</p>
       <div class="cta">
@@ -277,7 +277,7 @@ function viewLesson(c, id) {
     <div class="eyebrow">Lektion ${nn(ti)} · ${esc(t.cat)}</div>
     <h1>${esc(t.title)}</h1>
     <p class="lead">${esc(t.lead)}</p>
-    <div class="meta"><span>≈ ${t.min} min</span><span>${t.pool.length} frågor</span>${t.date ? `<span>Lektionstillfälle ${esc(t.date)}</span>` : ""}<span>Källa: ${t.src.map(esc).join(" · ")}</span></div>
+    <div class="meta"><span>≈ ${t.min} min</span><span>${t.pool.length} frågor</span><span>Källa: ${t.src.map(esc).join(" · ")}</span></div>
   </header>
   <div class="article">
     <section class="goals"><h2>Efter lektionen kan du</h2><ul>${t.goals.map(g => `<li>${g}</li>`).join("")}</ul></section>
